@@ -12,9 +12,10 @@ lightweight XML-tagged context blocks.
 
 | Directory | Contents |
 |---|---|
-| [`claude_md/`](claude_md/) | A flagship "AI Coding Agent Guidelines" doc (`claude.md`) plus Claude Code config templates (`settings.json_*` permission sets, `zshrc_*` aliases). |
-| [`skills/`](skills/) | Twelve [Claude Code](https://claude.com/claude-code) skills for an agent-driven, ticket-based workflow (draft → work → ship via worktrees & PRs). See [`skills/README.md`](skills/README.md). |
-| [`prompt_engineering_best_practices/`](prompt_engineering_best_practices/) | Vendor prompting guides for specific model releases (Anthropic Claude Opus, OpenAI GPT-4.1/5.x). |
+| [`claude_md/`](claude_md/) | A flagship "AI Coding Agent Guidelines" doc (`claude.md`) plus Claude Code config templates (`settings.json_*` permission sets, `zshrc_*` aliases). See [`claude_md/index.md`](claude_md/index.md). |
+| [`skills/`](skills/) | Claude Code skills in two generations: [`v1/`](skills/v1/) (ticket + git-worktree helpers) and [`v2/`](skills/v2/) (current AFK / Orca workflow). See [`skills/README.md`](skills/README.md). |
+| [`orcaflow/`](orcaflow/) | Drop-in kit for the v2 workflow: CLAUDE.md, agents, settings, ticket/handoff templates, and `install.sh`. |
+| [`prompt_engineering_best_practices/`](prompt_engineering_best_practices/) | Vendor prompting guides for specific model releases (Anthropic Claude, OpenAI GPT). Older snapshots in [`z_old/`](prompt_engineering_best_practices/z_old/). |
 | [`techstack/`](techstack/) | One note per technology — FastAPI, Vue, SQLite, Cloudflare (D1/R2), Fly.io, `uv`, and more. |
 | [`context/`](context/) | Reusable, XML-tagged context snippets (file locations, URLs) — values redacted, meant as fill-in templates. |
 | [`mcp_servers/`](mcp_servers/) | How-tos for running MCP servers (Perplexity, Playwright via Docker). |
@@ -31,9 +32,11 @@ Nothing to install for the docs — open a file and copy what you need. A few
 pointers:
 
 - **Agent guidelines:** drop `claude_md/claude.md` into a project as `CLAUDE.md`
-  (or `AGENTS.md`) and trim it to fit.
-- **Skills:** copy a skill directory into `~/.claude/skills/` (personal) or a
-  project's `.claude/skills/` — details in [`skills/README.md`](skills/README.md).
+  (or `AGENTS.md`) and trim it to fit. For the current AFK workflow, use
+  [`orcaflow/CLAUDE.md`](orcaflow/CLAUDE.md) instead (or run `orcaflow/install.sh`).
+- **Skills:** v2 is the current workflow (`./orcaflow/install.sh /path/to/your-repo`).
+  v1 skills copy into `~/.claude/skills/` one at a time. Details in
+  [`skills/README.md`](skills/README.md).
 - **Context templates:** the `context/` files use `_REDACTED_` placeholders;
   fill in your own paths and URLs.
 - **`ip_to_fqdn` CLI:** a real `uv` package — see `scripts/ip_to_fqdn/`.
