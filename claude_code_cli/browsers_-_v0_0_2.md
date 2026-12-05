@@ -1,5 +1,7 @@
 # Browser Tool Routing (v0.0.2)
 
+> **Superseded (2026-12-05)** by the [`web-browsing` skill](skills/web-browsing/SKILL.md) and its [reference](skills/web-browsing/reference.md), which add the agent-browser test results. This file is kept as history: don't paste it. Its agent-browser entry is out of date: tested, `open` loads in the session's own new tab, not the user's tab, and `navigator.webdriver` read `false`.
+
 Paste only the `<browser_routing>` block into an agent (Claude Code CLI or similar) before any task that may touch the web. The sections after it are reference material, kept out of the prompt to save tokens.
 
 Sources, 2026-12-05:
