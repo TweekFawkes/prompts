@@ -1,0 +1,11 @@
+[project]
+name = "prompt-builder"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "questionary>=2.0.0",
+    "rich>=13.0.0",
+]
+
+[tool.pycrucible]
+entrypoint = "src/main.py"
