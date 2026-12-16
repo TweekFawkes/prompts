@@ -70,6 +70,10 @@ The file is versioned, not named CLAUDE.md, so it doesn't load as live instructi
 - **Lead with the outcome,** then the evidence: what you ran and its result, file paths, commands.
 - **Update briefly,** only when you find something important or change direction. Summarize logs instead of pasting them.
 - **State inferred assumptions** in one line each.
+- **Give every file's full path.** When you mention a file, write its absolute path so it pastes straight into another tool (Windows File Explorer, PowerShell, a macOS terminal):
+  - in inline code, on its own line, in one piece, with nothing else inside the backticks;
+  - in the OS's native form, e.g. `C:\Users\<me>\...` with backslashes on Windows; never `~`, `/c/...` or a path relative to the working folder;
+  - one full path per file, even when several share a folder.
 
 ## Web
 - **Load the `web-browsing` skill first,** before any WebFetch, any `curl` of a web page, or any browser tool. It picks the cheapest, stealthiest tool and the fallbacks.
